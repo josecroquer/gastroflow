@@ -80,7 +80,14 @@ verificarAcceso([1]); // Solo Administrador
                 </div>
                 <span class="card-link">Ver Reportes →</span>
             </a>
-        </div>
+             <!-- Módulo de Gestion de usuarios -->
+            <a href="usuarios.php" class="card-menu">
+               <div>
+                   <h3>Gestión de Usuarios</h3>
+                   <p>Administra las cuentas del personal, crea nuevos garzones o administradores y actualiza contraseñas.</p>
+               </div>
+               <span class="card-link">Gestionar Usuarios →</span>
+            </a>
     </div>
 
 </body>

@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password']; // La contrase�a no se sanitiza, se eval�a tal cual contra el hash
 
     if (empty($email) || empty($password)) {
-        header("Location: ../../index.php?error=empty_fields");
+        header("Location: /index.php?error=empty_fields");
         exit;
     }
 
@@ -32,20 +32,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Redirecci�n basada en Roles (RBAC)
         if ($_SESSION['id_rol'] == 1) {
             // Es Administrador: Va al dashboard de reportes/men�
-            header("Location: ../views/admin/dashboard.php");
+            header("Location: /app/views/admin/dashboard.php");
         } else if ($_SESSION['id_rol'] == 2) {
             // Es Garz�n: Va directo al mapa de mesas
-            header("Location: ../views/garzon/mesas.php");
+            header("Location: /app/views/garzon/mesas.php");
         }
         exit;
     } else {
         // Credenciales incorrectas
-        header("Location: ../../index.php?error=invalid_credentials");
+        header("Location: /index.php?error=invalid_credentials");
         exit;
     }
 } else {
     // Si alguien intenta entrar a este archivo directamente por URL sin enviar formulario
-    header("Location: ../../index.php");
+    header("Location: /index.php");
     exit;
 }
 ?>
